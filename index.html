@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Best Practices -->
+    <title>Community Resource Hub | Essential Local Help</title>
+    <meta name="description" content="A central directory for local community resources, food pantries, emergency shelters, and mental health support.">
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for sleek, lightweight iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Confetti Library for fun interactions! -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <button id="duck-btn" aria-label="Rubber Duck Debugger" title="Talk to the Rubber Duck">🦆</button>
+    <main class="glass-container" style="position: relative;">
+        <button id="theme-toggle" aria-label="Toggle Theme">
+            <i data-lucide="palette"></i>
+        </button>
+
+        <header class="profile-section">
+            <div class="avatar">
+                <img src="logo.png" alt="Codex Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid white;">
+            </div>
+            <h1>Codex Community Hub</h1>
+            <p>Empowering developers with code, career, and community resources.</p>
+        </header>
+
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search resources...">
+        </div>
+
+        <h3 class="section-title">Code & Career</h3>
+        <section class="links-container">
+            <a href="https://simplify.jobs/" target="_blank" class="resource-link" aria-label="Tech Internships">
+                <i data-lucide="briefcase" class="icon"></i>
+                <div class="link-text">
+                    <h2>Tech Internships</h2>
+                    <span>Find & track SWE internships easily</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://www.freecodecamp.org/" target="_blank" class="resource-link" aria-label="Learn to Code">
+                <i data-lucide="terminal" class="icon"></i>
+                <div class="link-text">
+                    <h2>FreeCodeCamp</h2>
+                    <span>Learn to code for completely free</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://mlh.io/" target="_blank" class="resource-link" aria-label="Hackathons">
+                <i data-lucide="code" class="icon"></i>
+                <div class="link-text">
+                    <h2>Student Hackathons</h2>
+                    <span>Build projects & meet developers (MLH)</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://education.github.com/pack" target="_blank" class="resource-link" aria-label="GitHub Student Pack">
+                <i data-lucide="backpack" class="icon"></i>
+                <div class="link-text">
+                    <h2>GitHub Student Pack</h2>
+                    <span>Free pro tools for student devs</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+        <h3 class="section-title">Diversity & Scholarships</h3>
+        <section class="links-container">
+            <a href="https://shpe.org/" target="_blank" class="resource-link" aria-label="SHPE">
+                <i data-lucide="globe" class="icon"></i>
+                <div class="link-text">
+                    <h2>SHPE Scholarships</h2>
+                    <span>Society of Hispanic Professional Engineers</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://www.nsbe.org/" target="_blank" class="resource-link" aria-label="NSBE">
+                <i data-lucide="users" class="icon"></i>
+                <div class="link-text">
+                    <h2>NSBE Programs</h2>
+                    <span>National Society of Black Engineers</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://www.hsf.net/" target="_blank" class="resource-link" aria-label="HSF">
+                <i data-lucide="graduation-cap" class="icon"></i>
+                <div class="link-text">
+                    <h2>Hispanic Scholarship Fund</h2>
+                    <span>Empowering Latino families for college</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://code2040.org/" target="_blank" class="resource-link" aria-label="Code2040">
+                <i data-lucide="rocket" class="icon"></i>
+                <div class="link-text">
+                    <h2>Code2040 Fellows</h2>
+                    <span>Black & Latinx Tech Talent Program</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+        </section>
+
+        <h3 class="section-title">Tools & Utilities</h3>
+        <section class="links-container">
+            <a href="https://rxresu.me/" target="_blank" class="resource-link" aria-label="Reactive Resume">
+                <i data-lucide="file-text" class="icon"></i>
+                <div class="link-text">
+                    <h2>Free Resume Builder</h2>
+                    <span>Create ATS-friendly tech resumes</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://www.techinterviewhandbook.org/" target="_blank" class="resource-link" aria-label="Tech Interview Handbook">
+                <i data-lucide="book-open" class="icon"></i>
+                <div class="link-text">
+                    <h2>Tech Interview Handbook</h2>
+                    <span>Curated SWE interview prep & guides</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+        </section>
+
+        <h3 class="section-title">GitHub Profile Fetcher</h3>
+        <section class="links-container" style="padding: 16px; background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border);">
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="gh-input" placeholder="Enter GitHub Username..." style="flex: 1; padding: 10px; border-radius: 8px; border: none; outline: none; background: rgba(255,255,255,0.9); font-family: inherit; color: #1e293b;">
+                <button id="gh-search-btn" style="padding: 10px 16px; border-radius: 8px; border: none; background: var(--text-main); color: var(--primary); cursor: pointer; font-weight: bold; display: flex; align-items: center;"><i data-lucide="search" style="width: 20px; height: 20px;"></i></button>
+            </div>
+            <div id="gh-result" style="display: none; align-items: center; gap: 16px;">
+                <img id="gh-avatar" src="" style="width: 60px; height: 60px; border-radius: 50%; border: 2px solid white;">
+                <div>
+                    <h2 id="gh-name" style="font-size: 1.2rem; font-weight: bold;"></h2>
+                    <p id="gh-bio" style="font-size: 0.9rem; opacity: 0.8;"></p>
+                    <p style="font-size: 0.85rem; margin-top: 4px; font-weight: bold;">📦 <span id="gh-repos"></span> Public Repos</p>
+                </div>
+            </div>
+        </section>
+
+        <h3 class="section-title">Community Support</h3>
+        <section class="links-container">
+            <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" class="resource-link" aria-label="Local Food Pantry">
+                <i data-lucide="utensils" class="icon"></i>
+                <div class="link-text">
+                    <h2>Local Food Pantry</h2>
+                    <span>Find the nearest food bank</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://nationalhomeless.org/references/directory/" target="_blank" class="resource-link" aria-label="Emergency Shelter">
+                <i data-lucide="home" class="icon"></i>
+                <div class="link-text">
+                    <h2>Emergency Shelter</h2>
+                    <span>National shelter directory</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="tel:988" class="resource-link" aria-label="Crisis Support Line">
+                <i data-lucide="phone" class="icon"></i>
+                <div class="link-text">
+                    <h2>Crisis Support Line</h2>
+                    <span>Call 988 for immediate support</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+
+            <a href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" target="_blank" class="resource-link" aria-label="Free Legal Aid">
+                <i data-lucide="scale" class="icon"></i>
+                <div class="link-text">
+                    <h2>Free Legal Aid</h2>
+                    <span>Find legal assistance near you</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+            
+            <a href="https://www.211.org/" target="_blank" class="resource-link" aria-label="211 Essential Services">
+                <i data-lucide="info" class="icon"></i>
+                <div class="link-text">
+                    <h2>211 Community Resources</h2>
+                    <span>General assistance & info</span>
+                </div>
+                <i data-lucide="external-link" class="arrow"></i>
+            </a>
+        </section>
+
+        <h3 class="section-title">Fun & Utilities</h3>
+        <section class="links-container">
+            <a href="#" id="play-typer-btn" class="resource-link" aria-label="Code Typer">
+                <i data-lucide="keyboard" class="icon"></i>
+                <div class="link-text">
+                    <h2>Code Typer Game</h2>
+                    <span>Test your syntax typing speed!</span>
+                </div>
+                <i data-lucide="play" class="arrow"></i>
+            </a>
+
+            <a href="#" id="play-snake-btn" class="resource-link" aria-label="Play Snake">
+                <i data-lucide="gamepad-2" class="icon"></i>
+                <div class="link-text">
+                    <h2>Play Snake</h2>
+                    <span>Take a quick coding break!</span>
+                </div>
+                <i data-lucide="play" class="arrow"></i>
+            </a>
+            
+            <a href="#" id="share-btn" class="resource-link" aria-label="Share Hub">
+                <i data-lucide="share-2" class="icon"></i>
+                <div class="link-text">
+                    <h2>Share Codex Hub</h2>
+                    <span>Send this page to a friend</span>
+                </div>
+                <i data-lucide="share" class="arrow"></i>
+            </a>
+        </section>
+
+        <footer>
+            <p>Empowering the Codex community. Together.</p>
+        </footer>
+    </main>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-content glass-container">
+            <div class="modal-header">
+                <h2><i data-lucide="gamepad-2"></i> JS Snake</h2>
+                <button id="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <canvas id="snake-canvas" width="300" height="300"></canvas>
+            <p id="score-display">Score: 0</p>
+            <p style="font-size: 0.8rem; opacity: 0.7; text-align: center; margin-top: 8px;">Use arrow keys to play!</p>
+        </div>
+    </div>
+
+    <!-- Typer Game Modal -->
+    <div id="typer-modal" class="modal-overlay">
+        <div class="modal-content glass-container" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2><i data-lucide="keyboard"></i> Code Typer</h2>
+                <button id="close-typer-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div id="typer-display" style="font-family: monospace; background: rgba(0,0,0,0.5); padding: 16px; border-radius: 8px; font-size: 1.1rem; line-height: 1.5; text-align: left; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.2); color: #ffffff;"></div>
+            <input type="text" id="typer-input" autocomplete="off" spellcheck="false" placeholder="Type the code above..." style="width: 100%; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9); font-family: monospace; font-size: 1rem; outline: none; margin-bottom: 4px; color: #1e293b;">
+            <p id="typer-score">Time: 0.0s | WPM: 0</p>
+        </div>
+    </div>
+
+    <!-- Rubber Duck Modal -->
+    <div id="duck-modal" class="modal-overlay">
+        <div class="modal-content glass-container" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>🦆 Rubber Duck Debugger</h2>
+                <button id="close-duck-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div id="duck-chat" style="height: 250px; overflow-y: auto; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
+                <div style="background: rgba(255,255,255,0.15); padding: 10px; border-radius: 8px; align-self: flex-start; max-width: 85%;">
+                    Quack! Having a bug? Explain it to me line by line. I'm listening.
+                </div>
+            </div>
+            <form id="duck-form" style="display: flex; gap: 8px;">
+                <input type="text" id="duck-input" autocomplete="off" placeholder="My code breaks when..." style="flex: 1; padding: 10px; border-radius: 8px; border: none; outline: none; background: rgba(255,255,255,0.9); font-family: inherit; color: #1e293b;">
+                <button type="submit" style="padding: 10px 16px; border-radius: 8px; border: none; background: var(--text-main); color: var(--primary); cursor: pointer; font-weight: bold;">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // --- WEB AUDIO API (SOUND EFFECTS) ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playSound(type) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (type === 'hover') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'success') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'quack') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+            }
+        }
+
+        // Initialize audio on first click anywhere
+        document.body.addEventListener('click', initAudio, { once: true });
+
+        // Attach sounds to UI
+        document.querySelectorAll('a, button, input').forEach(el => {
+            el.addEventListener('mouseenter', () => playSound('hover'));
+            el.addEventListener('click', () => playSound('click'));
+        });
+
+        // Greeting Logic
+        const hour = new Date().getHours();
+        let greeting = 'Evening';
+        if (hour < 12) greeting = 'Morning';
+        else if (hour < 18) greeting = 'Afternoon';
+        document.querySelector('h1').innerText = `Good ${greeting}, Coder!`;
+
+        // Theme Toggle Logic
+        const themes = ['default', 'hacker', 'cyberpunk'];
+        let currentThemeIndex = 0;
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            const newTheme = themes[currentThemeIndex];
+            if(newTheme === 'default') {
+                document.body.removeAttribute('data-theme');
+            } else {
+                document.body.setAttribute('data-theme', newTheme);
+            }
+        });
+
+        // Search Filter Logic
+        const searchInput = document.getElementById('search-input');
+        const resourceLinks = document.querySelectorAll('.resource-link');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            resourceLinks.forEach(link => {
+                const text = link.innerText.toLowerCase();
+                if (text.includes(term)) {
+                    link.style.display = 'flex';
+                } else {
+                    link.style.display = 'none';
+                }
+            });
+            
+            // Hide section titles if empty
+            document.querySelectorAll('.links-container').forEach(container => {
+                const visibleLinks = Array.from(container.children).filter(child => child.style.display !== 'none');
+                container.previousElementSibling.style.display = visibleLinks.length > 0 ? 'block' : 'none';
+                container.style.display = visibleLinks.length > 0 ? 'flex' : 'none';
+            });
+        });
+
+        // Web Share API
+        const shareBtn = document.getElementById('share-btn');
+        if(shareBtn) {
+            shareBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Codex Community Hub',
+                        text: 'Check out these awesome coding and community resources!',
+                        url: window.location.href,
+                    });
+                } else {
+                    alert('Sharing not supported on this browser. Just copy the URL!');
+                }
+            });
+        }
+
+        // Fun Confetti Effect on standard links
+        document.querySelectorAll('.resource-link:not(#play-snake-btn):not(#share-btn):not(#play-typer-btn)').forEach(link => {
+            link.addEventListener('click', (e) => {
+                confetti({
+                    particleCount: 75,
+                    spread: 80,
+                    origin: { y: 0.8 },
+                    colors: ['#ee7752', '#e73c7e', '#23a6d5', '#23d5ab']
+                });
+            });
+        });
+
+        // --- SNAKE GAME LOGIC ---
+        const canvas = document.getElementById('snake-canvas');
+        const ctx = canvas.getContext('2d');
+        const modal = document.getElementById('game-modal');
+        let gameInterval;
+        let snake = [{x: 150, y: 150}];
+        let dx = 10, dy = 0;
+        let food = {x: 50, y: 50};
+        let score = 0;
+
+        document.getElementById('play-snake-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+            // reset game
+            snake = [{x: 150, y: 150}];
+            dx = 10; dy = 0;
+            score = 0;
+            document.getElementById('score-display').innerText = 'Score: ' + score;
+            generateFood();
+            clearInterval(gameInterval);
+            gameInterval = setInterval(main, 100);
+        });
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            modal.classList.remove('active');
+            clearInterval(gameInterval);
+        });
+
+        function main() {
+            if (hasGameEnded()) {
+                clearInterval(gameInterval);
+                document.getElementById('score-display').innerText = 'Game Over! Score: ' + score;
+                return;
+            }
+            clearCanvas();
+            drawFood();
+            advanceSnake();
+            drawSnake();
+        }
+
+        function clearCanvas() {
+            ctx.fillStyle = "rgba(0,0,0,0.8)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawSnake() {
+            snake.forEach(part => {
+                ctx.fillStyle = '#23d5ab';
+                ctx.strokeStyle = '#fff';
+                ctx.fillRect(part.x, part.y, 10, 10);
+                ctx.strokeRect(part.x, part.y, 10, 10);
+            });
+        }
+
+        function advanceSnake() {
+            const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+            snake.unshift(head);
+            if (head.x === food.x && head.y === food.y) {
+                score += 10;
+                document.getElementById('score-display').innerText = 'Score: ' + score;
+                generateFood();
+                confetti({ particleCount: 30, spread: 40, origin: { y: 0.5 } }); // little confetti on eat
+            } else {
+                snake.pop();
+            }
+        }
+
+        function drawFood() {
+            ctx.fillStyle = '#e73c7e';
+            ctx.fillRect(food.x, food.y, 10, 10);
+        }
+
+        function generateFood() {
+            food.x = Math.round((Math.random() * 290) / 10) * 10;
+            food.y = Math.round((Math.random() * 290) / 10) * 10;
+        }
+
+        function hasGameEnded() {
+            for (let i = 4; i < snake.length; i++) {
+                if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) return true;
+            }
+            return snake[0].x < 0 || snake[0].x >= canvas.width || snake[0].y < 0 || snake[0].y >= canvas.height;
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!modal.classList.contains('active')) return;
+            const goingUp = dy === -10;
+            const goingDown = dy === 10;
+            const goingRight = dx === 10;
+            const goingLeft = dx === -10;
+            if (e.key === "ArrowLeft" && !goingRight) { dx = -10; dy = 0; }
+            if (e.key === "ArrowUp" && !goingDown) { dx = 0; dy = -10; }
+            if (e.key === "ArrowRight" && !goingLeft) { dx = 10; dy = 0; }
+            if (e.key === "ArrowDown" && !goingUp) { dx = 0; dy = 10; }
+            if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) > -1) {
+                e.preventDefault(); // prevent scrolling
+            }
+        });
+
+        // --- CODE TYPER GAME LOGIC ---
+        const typerModal = document.getElementById('typer-modal');
+        const typerDisplay = document.getElementById('typer-display');
+        const typerInput = document.getElementById('typer-input');
+        const typerScore = document.getElementById('typer-score');
+        
+        const snippets = [
+            "const sum = (a, b) => a + b;",
+            "for (let i = 0; i < arr.length; i++) {",
+            "document.getElementById('btn').click();",
+            "console.log('Hello, World!');",
+            "function isEven(num) { return num % 2 === 0; }",
+            "const user = { name: 'Alice', role: 'dev' };"
+        ];
+        
+        let currentSnippet = "";
+        let typerStartTime = null;
+        let typerTimer = null;
+
+        document.getElementById('play-typer-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            typerModal.classList.add('active');
+            startTyperGame();
+        });
+
+        document.getElementById('close-typer-modal').addEventListener('click', () => {
+            typerModal.classList.remove('active');
+            clearInterval(typerTimer);
+        });
+
+        function startTyperGame() {
+            currentSnippet = snippets[Math.floor(Math.random() * snippets.length)];
+            typerInput.value = "";
+            typerInput.disabled = false;
+            typerStartTime = null;
+            clearInterval(typerTimer);
+            typerScore.innerText = "Time: 0.0s | WPM: 0";
+            renderTyperText();
+            setTimeout(() => typerInput.focus(), 100);
+        }
+
+        function renderTyperText() {
+            const inputVal = typerInput.value;
+            let html = "";
+            let correctCount = 0;
+            
+            for (let i = 0; i < currentSnippet.length; i++) {
+                let char = currentSnippet[i];
+                let className = "";
+                
+                if (i < inputVal.length) {
+                    if (char === inputVal[i]) {
+                        className = "char-correct";
+                        correctCount++;
+                    } else {
+                        className = "char-incorrect";
+                    }
+                } else if (i === inputVal.length) {
+                    className = "char-current";
+                }
+                html += `<span class="${className}">${char === ' ' ? '&nbsp;' : char}</span>`;
+            }
+            typerDisplay.innerHTML = html;
+            
+            // Win condition
+            if (inputVal.length >= currentSnippet.length && correctCount === currentSnippet.length) {
+                clearInterval(typerTimer);
+                typerInput.disabled = true;
+                confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 } });
+                setTimeout(startTyperGame, 2500); // restart after 2.5s
+            }
+        }
+
+        typerInput.addEventListener('input', () => {
+            if (!typerStartTime && typerInput.value.length > 0) {
+                typerStartTime = Date.now();
+                typerTimer = setInterval(() => {
+                    let time = (Date.now() - typerStartTime) / 1000;
+                    let words = typerInput.value.length / 5;
+                    let wpm = Math.round((words / time) * 60);
+                    typerScore.innerText = `Time: ${time.toFixed(1)}s | WPM: ${wpm}`;
+                }, 100);
+            }
+            renderTyperText();
+        });
+
+        // --- GITHUB PROFILE FETCHER ---
+        const ghSearchBtn = document.getElementById('gh-search-btn');
+        if(ghSearchBtn) {
+            ghSearchBtn.addEventListener('click', async () => {
+                const username = document.getElementById('gh-input').value.trim();
+                if(!username) return;
+                try {
+                    const res = await fetch(`https://api.github.com/users/${username}`);
+                    if(res.ok) {
+                        const data = await res.json();
+                        document.getElementById('gh-result').style.display = 'flex';
+                        document.getElementById('gh-avatar').src = data.avatar_url;
+                        document.getElementById('gh-name').innerText = data.name || data.login;
+                        document.getElementById('gh-bio').innerText = data.bio || 'No bio provided.';
+                        document.getElementById('gh-repos').innerText = data.public_repos;
+                        playSound('success');
+                        confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+                    } else {
+                        alert('GitHub user not found!');
+                    }
+                } catch(e) {
+                    console.error(e);
+                }
+            });
+        }
+
+        // --- RUBBER DUCK DEBUGGER ---
+        const duckBtn = document.getElementById('duck-btn');
+        const duckModal = document.getElementById('duck-modal');
+        const closeDuckModal = document.getElementById('close-duck-modal');
+        const duckForm = document.getElementById('duck-form');
+        const duckInput = document.getElementById('duck-input');
+        const duckChat = document.getElementById('duck-chat');
+
+        duckBtn.addEventListener('click', () => {
+            duckModal.classList.add('active');
+            playSound('quack');
+        });
+        
+        closeDuckModal.addEventListener('click', () => duckModal.classList.remove('active'));
+
+        const duckResponses = [
+            "Quack.",
+            "Interesting... have you checked the console?",
+            "Quack quack?",
+            "Are you sure that variable is defined?",
+            "Have you tried turning it off and on again?",
+            "Hmm... quack.",
+            "Sounds like a missing semicolon.",
+            "What does the documentation say?",
+            "Have you tried console.logging it?",
+            "Quack! Don't give up!"
+        ];
+
+        duckForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = duckInput.value.trim();
+            if(!msg) return;
+            
+            // User message
+            duckChat.innerHTML += `<div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px; align-self: flex-end; max-width: 85%;">${msg}</div>`;
+            duckInput.value = '';
+            duckChat.scrollTop = duckChat.scrollHeight;
+            
+            // Duck response (delay)
+            setTimeout(() => {
+                const response = duckResponses[Math.floor(Math.random() * duckResponses.length)];
+                duckChat.innerHTML += `<div style="background: rgba(255,255,255,0.15); padding: 10px; border-radius: 8px; align-self: flex-start; max-width: 85%; font-style: italic;">${response}</div>`;
+                duckChat.scrollTop = duckChat.scrollHeight;
+                playSound('quack');
+            }, 800);
+        });
+
+    </script>
+</body>
+</html>
